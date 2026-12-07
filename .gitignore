@@ -1,0 +1,12 @@
+.Rproj.user
+.Rhistory
+.RData
+.Rdata
+.DS_Store
+Rplots.pdf
+output/
+checkpoints/
+*.rds
+*.log
+.claude/
+NOTES.md
