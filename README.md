@@ -12,7 +12,8 @@ The method is implemented in the R package [BayesOmics](https://github.com/teren
 - `experiments/` — one script per experiment; each writes aggregated results to `results/`.
 - `results/` — aggregated result tables (CSV). No raw output is versioned.
 - `figures/` — figures of the paper (PNG).
-- `tables/` — LaTeX tables of the paper.
+
+The LaTeX tables are not versioned: `R/reproduce_figures.R` writes them to `tables/`.
 
 ## Experiments
 

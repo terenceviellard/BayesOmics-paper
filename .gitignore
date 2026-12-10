@@ -10,3 +10,4 @@ checkpoints/
 *.log
 .claude/
 NOTES.md
+tables/
