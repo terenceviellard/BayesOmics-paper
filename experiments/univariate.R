@@ -1,6 +1,6 @@
 # Univariate experiment: P = 1 feature, two groups.
 #
-# Group 1 ~ N(0, var), group 2 ~ N(m, var) (same variance in both groups).
+# Group 1 ~ N(0, 1) (reference), group 2 ~ N(m, var).
 # Three methods are compared:
 #   - BayesOmics (univariate)
 #   - ProteoBayes (univariate)
@@ -33,7 +33,7 @@ out_file <- file.path("results", "univariate.csv")
 # ---- Simulation and metrics -------------------------------------------------
 simulate_univariate <- function(m, var, ns) {
   data.frame(ID = "1", Group = rep(c("1", "2"), each = ns), Sample = rep(seq_len(ns), 2),
-             Input = 1, Output = c(stats::rnorm(ns, 0, sqrt(var)), stats::rnorm(ns, m, sqrt(var))),
+             Input = 1, Output = c(stats::rnorm(ns, 0, 1), stats::rnorm(ns, m, sqrt(var))),
              stringsAsFactors = FALSE)
 }
 
@@ -107,7 +107,8 @@ summ <- raw %>%
     rmse = sqrt(mean(sq_err, na.rm = TRUE)),  # RMSE of the estimated difference over all replicates
     ci_width_mean = mean(ci_width, na.rm = TRUE), ci_width_sd = sd(ci_width, na.rm = TRUE),
     cic95_diff = 100 * mean(cover_diff, na.rm = TRUE),
-    cic95_sd = sd(tapply(100 * cover_diff, (rep - 1) %/% 50, mean, na.rm = TRUE)),  # sd (in points) of the coverage across blocks of 50 consecutive replicates (10 blocks)
+    cic95_sd = 100 * sd(cover_diff, na.rm = TRUE),  # sd over replicates of the 0/1 coverage indicator, in points
+    rmse_sd = sd(sqrt(sq_err), na.rm = TRUE),  # sd over replicates of the absolute error
     cic95_within = 100 * mean(cover_within, na.rm = TRUE),
     ovl_mean = mean(ovl, na.rm = TRUE), ovl_sd = sd(ovl, na.rm = TRUE),
     pvalue_mean = mean(pvalue, na.rm = TRUE), pvalue_sd = sd(pvalue, na.rm = TRUE),
