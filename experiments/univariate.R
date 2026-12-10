@@ -19,7 +19,8 @@ suppressPackageStartupMessages({
   library(dplyr)
 })
 get_sigmak <- utils::getFromNamespace("get_sigmak", "BayesOmics")  # internal helper
-for (f in list.files("R", pattern = "[.]R$", full.names = TRUE)) source(f)
+source(file.path("R", "seeding.R"))
+source(file.path("R", "baselines_univariate.R"))
 
 # ---- Configuration ----------------------------------------------------------
 n_rep <- 500L
